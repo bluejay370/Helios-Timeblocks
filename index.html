@@ -95,7 +95,7 @@ background-size:100% calc(var(--sl)*4),100% calc(var(--sl)*2),100% var(--sl)}
 background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--k) 40%,transparent) 0 3px,transparent 3px 8px)}
 .gh{left:calc(var(--gut) + 1px);right:1px;border:1.5px dashed var(--k);pointer-events:none;font-size:12px;color:var(--soft);padding:2px 9px;text-decoration:line-through;overflow:hidden;white-space:nowrap}
 .k-noble{--k:var(--noble);--on:var(--noble-on)}.k-da{--k:var(--da);--on:var(--da-on)}.k-personal{--k:var(--personal);--on:var(--personal-on)}.k-chores{--k:var(--chores);--on:var(--chores-on)}
-.bk .pin{width:10px;height:10px;margin-right:4px;vertical-align:-1px;fill:currentColor}
+.bk .pin{width:10px;height:10px;margin-right:4px;vertical-align:-1px;fill:currentColor}.bk .rep{width:11px;height:11px;margin-right:4px;vertical-align:-1px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 #tl.dragging .bk.an{outline:2px solid color-mix(in srgb,var(--on) 55%,transparent);outline-offset:-4px}
 #tl.dragging .bk:not(.drag),#tl.dragging .tv:not(.drag){transition:top .14s ease,height .14s ease}
 .bk.out,.tv.out{opacity:.32}#tl.selecting .bk .h::after,#tl.selecting .bk .hm svg{opacity:0}
@@ -300,7 +300,7 @@ function render(){
     const out=SEL&&!(b.s>=SEL.a&&b.e<=SEL.z);
     o.bk.className=['bk','k-'+b.c,out?'out':'',b.an?'an':'',dr?'drag':'',n<2?'one':'',(b.n||'').trim()&&!(E&&E.id===b.id&&NE)?'hn':'',dr&&P&&P.mode==='move'?'lift':'',dr&&D.bad?'bad':'',E&&E.id===b.id?'sel':''].join(' ');
     o.bk.style.top=(Y(s,1)+1)+'px';o.bk.style.height=(Y(e)-Y(s,1)-2)+'px';
-    o.lb.textContent=(b.up&&S.locked?'+ ':'')+(b.t||(E&&E.id===b.id?'':'Untitled'));const nn=(b.n||'').trim()&&!(E&&E.id===b.id&&NE)?b.n.replace(/\s+$/,''):'',cap=n<2?0:Math.max(0,Math.floor((Y(e)-Y(s,1)-46)/21)),key=nn+'|'+cap+'|'+(Y(e)-Y(s,1));o.tm.innerHTML=(b.an?PIN:'')+fmt(s)+'–'+fmt(e)+' · '+dur(n)+(nn&&!cap?'<span class="nt">'+NTI+'</span>':'');o.nt.innerHTML='';if(o.nh!==key){o.nh=key;o.nb.innerHTML=nn&&cap?noteHTML(nn,cap,Y(e)-Y(s,1)-50):''}
+    o.lb.textContent=(b.up&&S.locked?'+ ':'')+(b.t||(E&&E.id===b.id?'':'Untitled'));const nn=(b.n||'').trim()&&!(E&&E.id===b.id&&NE)?b.n.replace(/\s+$/,''):'',cap=n<2?0:Math.max(0,Math.floor((Y(e)-Y(s,1)-46)/21)),key=nn+'|'+cap+'|'+(Y(e)-Y(s,1));o.tm.innerHTML=(b.an?PIN:'')+(hOf(b)?REP:'')+fmt(s)+'–'+fmt(e)+' · '+dur(n)+(nn&&!cap?'<span class="nt">'+NTI+'</span>':'');o.nt.innerHTML='';if(o.nh!==key){o.nh=key;o.nb.innerHTML=nn&&cap?noteHTML(nn,cap,Y(e)-Y(s,1)-50):''}
     for(const[el,v,top]of[[o.tb,tb,s-tb],[o.ta,ta,e]]){el.hidden=!v;if(v){el.className='tv k-'+b.c+(dr?' drag':'')+(out?' out':'');el.style.top=Y(top,1)+'px';el.style.height=(Y(top+v)-Y(top,1))+'px';el.textContent='travel '+v*15+'m'}}}
   for(const[id,o]of els)if(!seen.has(id)){o.bk.remove();o.tb.remove();o.ta.remove();els.delete(id)}
   const df=$('#draft');df.hidden=!(D&&D.draw);if(D&&D.draw){df.className='dr k-personal';df.style.top=(Y(D.s,1)+1)+'px';df.style.height=(Y(D.e)-Y(D.s,1)-2)+'px'}
@@ -311,6 +311,7 @@ function render(){
   nowLine();
 }
 const PIN='<svg class="pin" viewBox="0 0 12 12" aria-label="Anchored"><path d="M4 1h4l-.6 3.4L9.5 6.6v1H6.6V11L6 11.6 5.4 11V7.6H2.5v-1L4.6 4.4z"/></svg>';
+const REP='<svg class="rep" viewBox="0 0 12 12" aria-label="Habit"><path d="M2.5 5.5V5a2 2 0 0 1 2-2h5M8 1.5 9.5 3 8 4.5M9.5 6.5V7a2 2 0 0 1-2 2h-5M4 10.5 2.5 9 4 7.5"/></svg>';
 const GRIP='<svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2" cy="2" r="1.7"/><circle cx="8" cy="2" r="1.7"/><circle cx="2" cy="8" r="1.7"/><circle cx="8" cy="8" r="1.7"/><circle cx="2" cy="14" r="1.7"/><circle cx="8" cy="14" r="1.7"/></svg>';
 const els=new Map();
 function mkEl(id){const bk=document.createElement('div'),tb=document.createElement('div'),ta=document.createElement('div');
